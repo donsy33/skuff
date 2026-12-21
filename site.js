@@ -16,9 +16,10 @@ function paint(){
  more.hidden=list.length<=3;more.textContent=expanded?"Свернуть":"Все новости";more.setAttribute("aria-expanded",String(expanded));
 }
 more.addEventListener("click",()=>{expanded=!expanded;paint()});paint();
-const names=["Ночная погоня","Внутри хранилища","За рулём","Вдоль каньона","Вечер за столом","На повороте","Последний контейнер","Гараж SKUFF"];
+// Галерея реальных игровых кадров, пополняется скриншотами клана.
+const gallery=[{src:"gallery-new-year-2027.jpg",alt:"Праздничный стол в ROB RUN: конфетти и леденец",caption:"Праздничный стол накрыт. С наступающим 2027-м! Пусть лут будет золотым, а подарки — чуть удачнее этих."}];
 const modal=document.querySelector("#gallery"), image=document.querySelector("#gallery-image"), caption=document.querySelector("#gallery-caption");let index=0;
-function show(d){index=(index+d+names.length)%names.length;image.src="./art-"+index+".webp";image.alt=names[index];caption.textContent=(index+1)+"/"+names.length+" · "+names[index];}
+function show(d){index=(index+d+gallery.length)%gallery.length;const frame=gallery[index];image.src="./"+frame.src;image.alt=frame.alt;caption.textContent=(index+1)+"/"+gallery.length+" · "+frame.caption;document.querySelector("#prev").hidden=gallery.length<2;document.querySelector("#next").hidden=gallery.length<2;}
 document.querySelectorAll("[data-gallery]").forEach(b=>b.addEventListener("click",()=>{show(0);modal.showModal()}));
 document.querySelector("#close").addEventListener("click",()=>modal.close());
 document.querySelector("#prev").addEventListener("click",()=>show(-1));document.querySelector("#next").addEventListener("click",()=>show(1));

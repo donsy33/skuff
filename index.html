@@ -8,7 +8,7 @@
 </head><body>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><img src="./skuff-emblem.webp" alt="" width="42" height="42">SKUFF</a>
-<nav aria-label="Разделы сайта"><a href="#news">Новости</a><a href="#clan">О клане</a><a href="#media">Площадки</a></nav>
+<nav aria-label="Разделы сайта" style="flex-wrap:wrap;column-gap:clamp(10px,3vw,32px)"><a href="#news">Новости</a><a href="#clan">О клане</a><a href="#media">Площадки</a><a href="./knowledge.html">База знаний</a></nav>
 <a class="btn outline topjoin" href="#join">Вступить</a></div></header>
 <main id="home">
 <div class="hero"><h1 class="sr">SKUFF · Клан ROB RUN</h1>
@@ -21,7 +21,7 @@
 <section id="clan" class="wrap section clan"><div><h2>О клане</h2>
 <p>Русскоязычное игровое сообщество ROB RUN.</p>
 <a class="btn" href="#join">Вступить в SKUFF</a></div>
-<button type="button" class="shot" data-gallery aria-label="Открыть галерею"><img src="./art-0.webp" loading="lazy" alt="Ночная погоня, арт SKUFF"><span>Галерея SKUFF</span></button></section>
+<button type="button" class="shot" data-gallery aria-label="Открыть галерею игровых скриншотов"><img src="./gallery-new-year-2027.jpg" loading="lazy" alt="Праздничный стол в ROB RUN: конфетти и леденец" style="aspect-ratio:auto;object-fit:contain"><span>Галерея SKUFF · 1 скриншот<br><small style="font-weight:400;color:#e5d1b9">Праздничный стол накрыт. С наступающим 2027-м! Пусть лут будет золотым, а подарки — чуть удачнее этих.</small></span></button></section>
 <section id="join" class="wrap section"><div class="panel"><h2>Вступить в клан</h2><p>Приём игроков от 25 лет. Связь с кланом через Telegram.</p><a class="btn" href="https://t.me/clanskuff" target="_blank" rel="noopener noreferrer">Открыть Telegram</a></div></section>
 <section id="media" class="wrap section"><h2>Площадки SKUFF</h2>
 <div class="grid platforms">
@@ -30,5 +30,5 @@
 <a class="card linkcard" href="https://www.twitch.tv/clanskuff" target="_blank" rel="noopener noreferrer"><strong>Twitch</strong><span>Прямые эфиры</span></a></div></section>
 </main>
 <footer class="wrap"><a class="brand" href="#home"><img src="./skuff-emblem.webp" alt="" width="36" height="36">SKUFF</a><span>Неофициальное сообщество ROB RUN</span><a href="https://store.steampowered.com/app/4262460/?l=russian" target="_blank" rel="noopener noreferrer">ROB RUN в Steam</a></footer>
-<dialog id="gallery" aria-labelledby="gallery-title"><div class="dialogbar"><h2 id="gallery-title">Галерея SKUFF</h2><button class="smallbtn" id="close" type="button">Закрыть</button></div><img id="gallery-image" src="./art-0.webp" alt="Ночная погоня"><div class="gallerybar"><button class="smallbtn" id="prev" type="button">Назад</button><span id="gallery-caption"></span><button class="smallbtn" id="next" type="button">Дальше</button></div></dialog>
+<dialog id="gallery" aria-labelledby="gallery-title"><div class="dialogbar"><h2 id="gallery-title">Галерея SKUFF</h2><button class="smallbtn" id="close" type="button">Закрыть</button></div><img id="gallery-image" src="./gallery-new-year-2027.jpg" alt="Праздничный стол в ROB RUN"><div class="gallerybar"><button class="smallbtn" id="prev" type="button" hidden>Назад</button><span id="gallery-caption"></span><button class="smallbtn" id="next" type="button" hidden>Дальше</button></div></dialog>
 </body></html>
