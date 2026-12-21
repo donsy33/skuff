@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Поставки Ленни и бартеры ROB RUN: стоимость, уровни, требования и подтверждённые рецепты в базе знаний SKUFF.">
+  <title>Поставки Ленни и бартеры — SKUFF ROB RUN</title>
+  <link rel="icon" href="./skuff-icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./supplies.css">
+  <script defer src="./supplies-data.js"></script>
+  <script defer src="./supplies.js"></script>
+</head>
+<body>
+  <header class="supply-header"><div class="wrap supply-bar"><a class="brand" href="./index.html"><img src="./skuff-emblem.webp" alt="" width="36" height="36">SKUFF</a><nav aria-label="Главная навигация"><a href="./index.html">Главная</a><a href="./knowledge.html">База знаний</a><a href="./catalog.html">Предметы</a><a href="./mechanics.html">Механики</a><a href="./servers.html">Серверы</a><a href="./supplies.html" aria-current="page">Поставки</a></nav></div></header>
+  <main class="wrap supply-page">
+    <section class="supply-hero" aria-labelledby="page-title"><div><p class="eyebrow">ROB RUN / справочник</p><h1 id="page-title">Поставки Ленни<br><span>и бартеры</span></h1><p>Проверь, что нужно открыть или обменять, прежде чем тратить игровые деньги и ресурсы.</p></div><div class="supply-totals" aria-label="Содержание справочника"><div><strong>171</strong><small>позиция поставок</small></div><div><strong>9</strong><small>бартеров</small></div><div><strong>8</strong><small>категорий поставок</small></div></div></section>
+    <nav class="supply-kb" aria-label="База знаний"><a href="./knowledge.html">Коллекции</a><a href="./catalog.html">Предметы и оружие</a><a href="./mechanics.html">Механики</a><a href="./supplies.html" aria-current="page">Поставки и бартеры</a><a href="./servers.html">Серверы и карты</a></nav>
+    <div class="supply-switch" role="tablist" aria-label="Режим справочника"><button type="button" role="tab" aria-selected="true" aria-controls="vendor-panel" id="vendor-tab">Поставки Ленни <span>171</span></button><button type="button" role="tab" aria-selected="false" aria-controls="barter-panel" id="barter-tab" tabindex="-1">Бартеры <span>9</span></button></div>
+    <section class="supply-panel" id="vendor-panel" role="tabpanel" aria-labelledby="vendor-tab">
+      <div class="supply-heading"><div><h2>Поставки Ленни</h2><p>Стоимость каждой позиции, уровень и предшествующее открытие из данных игры.</p></div></div>
+      <div class="supply-controls">
+        <label class="supply-search">Поиск <input id="vendor-query" type="search" placeholder="Рюкзак, Harris, cargo…" autocomplete="off"></label>
+        <label>Категория <select id="vendor-category"><option value="">Все категории</option></select></label>
+        <label>Уровень <select id="vendor-tier"><option value="">Все уровни</option><option value="0">0 · начальный</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Порядок <select id="vendor-sort"><option value="branch">По веткам</option><option value="price-asc">Цена: по возрастанию</option><option value="price-desc">Цена: по убыванию</option><option value="name">Название А–Я</option><option value="tier">Уровень</option></select></label>
+      </div>
+      <div class="supply-result"><span id="vendor-status" role="status" aria-live="polite"></span><button type="button" id="vendor-reset" class="smallbtn supply-reset">Сбросить фильтры</button></div>
+      <p class="supply-note">Цена указана для самой позиции, а не для всей ветки. Уровень 0 — начальный в данных. Если есть предшествующая позиция, её можно открыть в этом списке.</p>
+      <div class="supply-grid" id="vendor-list" aria-label="Позиции поставок"></div>
+      <div class="supply-empty" id="vendor-empty" hidden><strong>Ничего не найдено</strong><p>Проверь название или сбрось фильтры.</p></div>
+      <nav class="supply-pager" aria-label="Страницы поставок"><button type="button" class="smallbtn" id="vendor-prev">← Назад</button><span id="vendor-page"></span><button type="button" class="smallbtn" id="vendor-next">Далее →</button></nav>
+      <p class="supply-source-note">Две записи с неподтверждённым самопереходом не включены в 171 позицию; если зависимость ведёт к одной из них, она отмечена отдельно, без вымышленной цены или расчёта цепочки.</p>
+    </section>
+    <section class="supply-panel" id="barter-panel" role="tabpanel" aria-labelledby="barter-tab" hidden>
+      <div class="supply-heading"><div><h2>Бартеры</h2><p>Показываем, что отдать и какой предмет получить по подтверждённому рецепту.</p></div></div>
+      <div class="supply-controls barter-controls"><label class="supply-search">Поиск по результату или компоненту <input id="barter-query" type="search" placeholder="Декодер, ID-карта, экшн-камера…" autocomplete="off"></label><label>Сортировка <select id="barter-sort"><option value="default">По исходному списку</option><option value="name">По результату А–Я</option><option value="cash-asc">По наличным ↑</option></select></label></div>
+      <div class="supply-result"><span id="barter-status" role="status" aria-live="polite"></span><button type="button" id="barter-reset" class="smallbtn supply-reset">Сбросить фильтры</button></div>
+      <p class="supply-note">Цвет и название редкости различают одноимённые предметы. «Заполненный» обозначает вариант <code>full</code> в исходных данных. Наличные указаны отдельно от количества предметов.</p>
+      <div class="barter-grid" id="barter-list" aria-label="Рецепты обменов"></div>
+      <div class="supply-empty" id="barter-empty" hidden><strong>Ничего не найдено</strong><p>Поищи по предмету, его редкости или английскому названию.</p></div>
+    </section>
+    <noscript><p>Для фильтров и карточек требуется JavaScript.</p></noscript>
+    <section class="supply-attribution"><p>Источник игровых данных: <a href="https://robrunwiki.com/data/" target="_blank" rel="noopener noreferrer">ROB RUN Wiki — публичные данные</a>. Независимый справочник сообщества, не официальный сервис Kefir. SKUFF использует фактические данные; оформление, навигация, поиск и карточки созданы отдельно.</p></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="./index.html"><img src="./skuff-emblem.webp" alt="" width="36" height="36">SKUFF</a><span>Русскоязычное сообщество ROB RUN</span><a href="./knowledge.html">База знаний</a></footer>
+</body>
+</html>
